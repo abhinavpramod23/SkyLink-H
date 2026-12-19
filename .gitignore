@@ -1,0 +1,25 @@
+# Local AEDT outputs and temporary backups
+*.aedtresults/
+*.aedt.lock
+*.aedt.auto
+*.aedt.bak
+*.asol
+*.lock
+*.log
+*.tmp
+# Local research archive and handoff notes
+*.zip
+Screenshot_Archive/
+Historical/
+SkyLink_H_Work_Handover*.md
+private/
+# Local environments and desktop files
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.vscode/
+Thumbs.db
+Desktop.ini
+.DS_Store
