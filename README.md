@@ -190,4 +190,4 @@ scripts/check_rf.py      independent check of the exported numbers
 
 ## Status
 
-Private research by Abhinav Pramod (B.Tech ECE, VIT Chennai), done as part of the BECE310L Satellite Communications course. Please don't copy, share or reuse this without asking me first. There's no open-source license on purpose.
+Private research by Abhinav Pramod (B.Tech ECE, VIT Chennai). Please don't copy, share or reuse this without asking me first. There's no open-source license on purpose.
