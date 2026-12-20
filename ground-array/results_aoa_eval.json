@@ -1,0 +1,16 @@
+{
+ "truth": "/home/claude/repo/SkyLink-H/ground-array/array_manifold.npz",
+ "cal": "/home/claude/repo/SkyLink-H/ground-array/array_manifold.npz",
+ "phase_err_deg": 2.0,
+ "requirement_deg": 1.2720937384466153,
+ "uncalibrated": {
+  "rms_deg": 0.713849501013563,
+  "p95_deg": 1.2666341150270803,
+  "max_deg": 2.1327757027784093
+ },
+ "calibrated": {
+  "rms_deg": 0.45374882470782263,
+  "p95_deg": 0.7450771376135592,
+  "max_deg": 1.0116492246428541
+ }
+}

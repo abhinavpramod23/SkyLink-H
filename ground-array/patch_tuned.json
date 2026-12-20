@@ -1,0 +1,2 @@
+{"L_mm": 43.14, "corner_cut_mm": 5.3, "feed_from_centre_mm": 13.7, "h_mm": 1.6, "er": 4.4, "tand": 0.02,
+ "note": "Tuned in openEMS 2026-12-07 (1 mm FDTD mesh; corner cut resolved only to ~0.5 mm, refine in HFSS). RHCP: feed on +x axis, cut (+x,-y) and (-x,+y) corners. Ground 100x100 mm single element."}

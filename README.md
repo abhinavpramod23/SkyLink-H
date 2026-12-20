@@ -1,28 +1,36 @@
 # SkyLink-H
 
-Hybrid RF and optical telemetry for a sounding rocket. This repo is the RF half's first real milestone: a conformal L-band patch antenna that wraps around a 98 mm airframe and is designed to work with the Iridium satellite network. I designed and simulated it in Ansys HFSS Student 2025 R2 between 9 and 19 December 2026.
+Hybrid RF and optical telemetry for a sounding rocket. I worked through it in order: the rocket first in OpenRocket, then a link budget built on its simulated flight, then the ground station's direction-finding array, and finally the part that took the longest, a conformal L-band patch that wraps around the 98 mm airframe and talks to the Iridium network. The antenna work was done in Ansys HFSS Student 2025 R2 between 9 and 19 December 2026.
 
-[RF report (PDF)](docs/SkyLink_H_RF_Baseline.pdf) · [HFSS setup](HFSS/README.md) · [Results write-up](docs/results.md) · [Data guide](data/README.md) · [System plan](docs/system.md)
+[Rocket](rocket/README.md) · [Link budget](link-budget/README.md) · [Ground array](ground-array/README.md) · [Rocket antenna: HFSS setup](HFSS/README.md) · [Results](docs/results.md) · [RF report (PDF)](docs/SkyLink_H_RF_Baseline.pdf)
 
-![RHCP realized gain at 1622 MHz on two principal planes through the patch](docs/figures/rhcp-cuts.png)
+| The rocket | The conformal antenna on the airframe |
+|---|---|
+| ![OpenRocket side view](rocket/figures/rocket_side.png) | ![HFSS model of the conformal patch on the body tube](docs/figures/hfss-model.png) |
+
+The antenna view is the HFSS model: the orange patch on the green RT/duroid substrate, wrapped around the fibreglass tube, with the motor casing inside. The picture is from an earlier stage of tuning. The final dimensions are in the [antenna model](#antenna-model) section.
 
 ## Contents
 
 1. [Summary](#summary)
 2. [The system](#the-system)
-3. [Requirements](#requirements)
-4. [Antenna model](#antenna-model)
-5. [How the design got here](#how-the-design-got-here)
-6. [Final results](#final-results)
-7. [What the polarization problem actually is](#what-the-polarization-problem-actually-is)
-8. [Limitations](#limitations)
-9. [Reproducing the results](#reproducing-the-results)
-10. [Repo layout](#repo-layout)
-11. [What's next](#whats-next)
+3. [Rocket and flight](#rocket-and-flight)
+4. [Ground station](#ground-station)
+5. [Rocket antenna requirements](#requirements)
+6. [Antenna model](#antenna-model)
+7. [How the design got here](#how-the-design-got-here)
+8. [Final results](#final-results)
+9. [What the polarization problem actually is](#what-the-polarization-problem-actually-is)
+10. [Limitations](#limitations)
+11. [Reproducing the results](#reproducing-the-results)
+12. [Repo layout](#repo-layout)
+13. [What's next](#whats-next)
 
 ## Summary
 
-The antenna matches well across the Iridium band. It doesn't produce clean circular polarization there yet.
+The rocket and the ground side are done on paper. The rocket flies to 1878 m at Mach 0.94 and spins at up to 460°/s. The ground array meets its direction-finding target in simulation.
+
+The rocket antenna matches well across the Iridium band. It doesn't produce clean circular polarization there yet.
 
 - All 22 S11 samples from 1616 to 1626.5 MHz are below -10 dB. The worst is -12.32 dB and the deepest is -13.92 dB at 1623 MHz.
 - VSWR runs from 1.504 to 1.639, so it just misses the 1.5 limit that the Iridium 9603 terminal asks for.
@@ -41,15 +49,43 @@ SkyLink-H uses two telemetry paths, each suited to a different job.
 | Satellite RF | Iridium SBD terminal (9603 class, 1.6 W) and this conformal patch | Short status messages | Slow, roughly 10 s per message, but works without a ground station in view |
 | Optical | 1550 nm modulating retroreflector on the vehicle, laser and receiver on the ground | Larger data transfers | Fast, but needs accurate pointing and tracking |
 
-The reference vehicle comes from an OpenRocket model I built first:
+The ground station listens to the rocket's own Iridium bursts on a small antenna array, works out which direction they come from, and uses that to point the optical terminal. The [link budget](link-budget/README.md) turns the simulated flight into requirements for every antenna in the system.
 
-- 98 mm fibreglass body tube, 165 cm long overall, with a 54 mm motor mount
-- AeroTech K695R baseline motor, about 4.1 kg at liftoff
-- Simulated apogee 1878 m, peak Mach 0.94, peak roll rate around 460°/s
+![Simulated RHCP pattern of the conformal patch](docs/figures/rhcp-cuts.png)
 
-That roll rate matters for the antenna. The vehicle spins, so a single patch on one side will keep turning toward and away from any given satellite.
+## Rocket and flight
+
+Full write-up with the OpenRocket model, every flight export and the plotting scripts: [rocket/](rocket/README.md).
+
+| | |
+|---|---|
+| Airframe | 98 mm fibreglass tube, ogive nose, 4 canted fins, 1650 mm long |
+| Mass | 4130 g with an AeroTech K695R |
+| Apogee | 1878 m at 17.1 s (4 m/s wind, 5° rail) |
+| Max speed | 317 m/s, Mach 0.94 |
+| Max acceleration | about 22 g |
+| Max roll rate | 460°/s |
+| Stability | 1.7 cal static |
+
+![Altitude, speed and roll rate during the ascent](rocket/figures/flight_profile.png)
+
+Three of those numbers shaped the antenna work. The 98 mm tube sets how much the patch curves. The 460°/s roll means a single patch keeps spinning away from any given satellite. A wind study showed that the trajectory seen from the ground station moves about 11° with wind direction, but only about 1° with wind speed. That spread became the pointing prior for the optical link.
+
+## Ground station
+
+Full write-up: [ground-array/](ground-array/README.md).
+
+The ground array is four RHCP patches on a 284 mm board, spaced 184 mm (1 λ) apart. I tuned the element in openEMS first, then moved to HFSS. FR4 turned out to be too sensitive to εr tolerance (a ±0.2 change wrecked the axial ratio), so the final element is on 3.048 mm Rogers RO4003C:
+
+- S11 at or below -16.5 dB across the band
+- AR of 0.9 dB at the band centre
+- 6.6 dBi RHCP gain
+
+The full array has at least 25 dB isolation between elements. In simulation it locates the rocket to within 0.61° rms uncalibrated and 0.01° rms calibrated. The requirement is 1.27°.
 
 ## Requirements
+
+These are for the rocket's own antenna.
 
 | Parameter | Target | Source |
 |---|---|---|
@@ -152,7 +188,21 @@ So the two modes are spaced too far apart in frequency for this feed position, a
 
 ## Reproducing the results
 
-Check the numbers without HFSS. You only need Python 3.9 or newer and no extra packages:
+Rocket and link budget (numpy and matplotlib):
+
+```bash
+python rocket/scripts/parse_openrocket.py rocket/flights/K695R_wind4.csv
+python rocket/scripts/plot_flight.py
+cd link-budget && python link_spec.py ../rocket/flights/K695R_wind4_attitude.csv && cd ..
+```
+
+Ground array direction finding (numpy and scipy):
+
+```bash
+cd ground-array && python aoa_eval.py && cd ..
+```
+
+Rocket antenna numbers, checked without HFSS. You only need Python 3.9 or newer and no extra packages:
 
 ```bash
 python scripts/check_rf.py
@@ -169,24 +219,29 @@ To re-solve the model:
 ## Repo layout
 
 ```
-HFSS/                    HFSS project and report settings
-data/                    final exports used in the report
+rocket/                  OpenRocket model, flight and wind-study exports, plots, scripts
+link-budget/             link_spec.py: flight -> antenna requirements (spec.json)
+ground-array/            openEMS models, tuned elements, direction-finding evaluation
+HFSS/                    rocket antenna HFSS project and report settings
+data/                    final rocket-antenna exports used in the report
 data/studies/            raw exports from the parametric and angular studies
 docs/
   SkyLink_H_RF_Baseline.pdf
   results.md             detailed results with figures
   system.md              system plan and how to use the antenna data
   figures/               plots used in the docs
-scripts/check_rf.py      independent check of the exported numbers
+scripts/check_rf.py      independent check of the exported antenna numbers
+scripts/hfss/            native AEDT scripts that build, solve and sweep the models
 ```
 
 ## What's next
 
 1. Mesh convergence and the radiation-efficiency anomaly.
 2. Fix polarization at 1621 MHz. The first thing to try is moving the feed circumferentially to rebalance the mode phases. A small matching network is the fallback for the VSWR margin.
-3. Roll coverage. Try two or four patches around the tube and check AR and gain over a full rotation.
-4. Iridium link budget over vehicle attitude, using the angular gain data in `data/`.
-5. The optical path: link budget, pointing and tracking.
+3. Roll coverage. Try two or four patches around the tube and check AR and gain over a full rotation at the 460°/s roll rate from the flight sim.
+4. Rerun the link budget with the real HFSS pattern instead of the -10 dBi placeholder, over the full attitude timeline in `rocket/flights/`.
+5. Re-simulate the ground array with L ≈ 47.1 mm to pull its CP point back to 1621 MHz.
+6. The optical path: detailed link budget, pointing and tracking.
 
 ## Status
 

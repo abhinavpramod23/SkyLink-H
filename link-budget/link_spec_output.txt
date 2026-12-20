@@ -1,0 +1,19 @@
+=== SkyLink-H Step 2a link-derived spec  (flight: ../rocket/flights/K695R_wind4_attitude.csv) ===
+f0 1621.25 MHz, lambda 184.9 mm
+[1] Ground station sees rocket at elev 9-51 deg, design range 3.05 km
+    Tilt array boresight to elev 35 deg; max off-boresight 26.1 deg; max angular rate 9.9 deg/s
+[2] Element spacing d = 184 mm = 1.00 lambda. No-prior limit would be 175 mm; the trajectory prior allows up to 707 mm; capped at 1.0 lambda for board size/mesh
+    Without a prior this d is unambiguous only within +/-30 deg; the trajectory prior resolves the rest
+[3] Iridium burst at the array: Pr -86.1 dBm, noise -125.8 dBm, SNR 40 dB, 206 samples/burst -> noise AoA error 0.005 deg rms, update 11.1 Hz
+[4] MRR link at 3.1 km: acquisition beam 9.27 mrad, data beam 0.52 mrad
+    Spiral acquisition WITHOUT RF aid (+/-5.0 deg): 430 cells -> 0.9 s
+[5] To re-acquire in 500 ms the AoA must be good to 1.272 deg rms per axis
+    -> total phase-difference budget 6.76 deg rms; left for calibration/mutual coupling: 6.45 deg rms
+    With RF aid: 250 cells -> 500 ms  (speed-up x2)
+[6] Rocket antenna: RHCP, gain <= 3 dBi (Iridium 9603 limit), VSWR <= 1.5 -> S11 <= -14.0 dB over 1616-1626.5 MHz; rocket Doppler up to 1.72 kHz
+Latency hint: 340 B takes 0.27 ms on optics. Sending on optics stays faster than RF while
+  P(optical loss) x re-acquisition time < RF latency. Break-even P(loss):
+    vs SBD (10 s):     unaided 1.00   RF-aided 1.00
+    vs Certus (1.4 s): unaided 1.00   RF-aided 1.00
+  -> the RF-aided acquisition time changes WHICH link the latency-aware scheduler picks.
+Wrote spec.json

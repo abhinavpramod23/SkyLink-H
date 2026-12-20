@@ -1,0 +1,73 @@
+{
+  "f0_Hz": 1621250000.0,
+  "band_Hz": [
+    1616000000.0,
+    1626500000.0
+  ],
+  "lambda0_mm": 184.91439198149575,
+  "flight": {
+    "source": "../rocket/flights/K695R_wind4_attitude.csv",
+    "R_max_design_m": 3050.2319821175047,
+    "elev_deg": [
+      8.808931865716499,
+      50.513542391194825
+    ],
+    "boresight_enu": [
+      -0.8201811565076691,
+      0.005772115386338582,
+      0.5720747793721631
+    ],
+    "boresight_elev_deg": 34.89503352083725,
+    "max_off_boresight_deg": 26.087953781641374,
+    "max_angular_rate_dps": 9.920377916257742
+  },
+  "aoa_array": {
+    "layout": "2x2 square",
+    "spacing_mm": 184.0,
+    "spacing_lambda": 0.9950550523856074,
+    "unambiguous_half_fov_deg_no_prior": 30.164527061933466,
+    "u_max": 0.5276536873781182,
+    "d_no_prior_mm": 175.2232538166511,
+    "d_prior_limit_mm": 707.2182361976919,
+    "S11_max_dB": -10.0,
+    "isolation_min_dB": 15.0,
+    "AR_max_dB_over_fov": 3.0,
+    "polarisation": "RHCP",
+    "elem_gain_min_dBi": 2.2
+  },
+  "rf_link": {
+    "P_tx_dBm": 32.04119982655925,
+    "FSPL_dB": 106.33144041179149,
+    "Pr_dBm": -86.09024058523224,
+    "noise_dBm": -125.80207767369649,
+    "SNR_dB": 39.71183708846425,
+    "samples_per_burst": 206,
+    "aoa_update_Hz": 11.11111111111111,
+    "sigma_theta_noise_deg": 0.005494301294352718
+  },
+  "optical": {
+    "theta_acq_mrad": 9.267666853107254,
+    "theta_data_mrad": 0.5211592059599004,
+    "t_acq_no_aid_s": 0.86,
+    "cells_no_aid": 430,
+    "t_acq_with_aid_s": 0.5,
+    "cells_with_aid": 250
+  },
+  "aoa_requirement": {
+    "sigma_theta_req_deg": 1.2720937384466153,
+    "sigma_phi_total_deg": 6.755987128484,
+    "sigma_phi_cal_allowed_deg": 6.453100853083423
+  },
+  "rocket_antenna": {
+    "max_gain_dBi": 3.0,
+    "VSWR_max": 1.5,
+    "S11_max_dB": -13.979400086720375,
+    "polarisation": "RHCP",
+    "doppler_from_rocket_Hz": 1715.918358760046
+  },
+  "latency_hint": {
+    "sbd_latency_s": 10.0,
+    "optical_tx_time_340B_s": 0.000272,
+    "optical_worth_it_if_Ploss_below": 11.627906976744185
+  }
+}
