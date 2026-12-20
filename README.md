@@ -6,9 +6,11 @@ Hybrid RF and optical telemetry for a sounding rocket. I worked through it in or
 
 | The rocket | The conformal antenna on the airframe |
 |---|---|
-| ![OpenRocket side view](rocket/figures/rocket_side.png) | ![HFSS model of the conformal patch on the body tube](docs/figures/hfss-model.png) |
+| ![OpenRocket side view](rocket/figures/rocket_side.png) | ![HFSS model of the conformal patch, top view](docs/figures/hfss-model.png) |
 
-The antenna view is the HFSS model: the orange patch on the green RT/duroid substrate, wrapped around the fibreglass tube, with the motor casing inside. The picture is from an earlier stage of tuning. The final dimensions are in the [antenna model](#antenna-model) section.
+![HFSS model of the conformal patch, end view along the tube](docs/figures/hfss-model-end.png)
+
+Both pictures are from the final HFSS model. The orange patch, with its two truncated corners, sits on green RT/duroid 5880 wrapped around the fibreglass tube. The grey cylinder inside is the motor casing. The end view shows how far the patch curves around the 98 mm tube, which is why the axial and circumferential lengths have to be tuned separately. Dimensions are in the [antenna model](#antenna-model) section.
 
 ## Contents
 
