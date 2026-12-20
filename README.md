@@ -247,4 +247,6 @@ scripts/hfss/            native AEDT scripts that build, solve and sweep the mod
 
 ## Status
 
-Private research by Abhinav Pramod (B.Tech ECE, VIT Chennai). Please don't copy, share or reuse this without asking me first. There's no open-source license on purpose.
+By Abhinav Pramod (B.Tech ECE, VIT Chennai). Simulation-only so far: nothing here has been built or measured.
+
+The code, data and documents are under the [MIT License](LICENSE). Use them however you like, and if this repo helps your own work, a credit or a link back is appreciated. Questions and suggestions are welcome through GitHub issues.
